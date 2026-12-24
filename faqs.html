@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ms" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soalan Lazim (FAQ) - Sistem Praktikum IPGKBA</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            ipgNavy: {
+              950: '#040b17',
+              900: '#07162c',
+              800: '#0c2b5e',
+              700: '#133e82',
+            },
+            ipgGold: {
+              400: '#fdf1a9',
+              500: '#dfb253',
+              600: '#b8860b',
+              700: '#997015',
+            },
+            ipgBlue: {
+              500: '#0080ff',
+              600: '#0066cc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #07162c; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dfb253; }
+    .accordion-content {
+      transition: max-height 0.28s ease-out, opacity 0.25s ease-out;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="h-full text-slate-100 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden bg-slate-950 bg-[url('Bg.png')] bg-cover bg-center bg-no-repeat bg-fixed">
+
+  <!-- HEADER -->
+  <header class="bg-slate-900/50 backdrop-blur-md border-b border-white/10 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="landing.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-colors border border-slate-700/80 shrink-0">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span class="hidden sm:inline">Portal Pelajar</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700/80 hidden sm:block"></div>
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-ipgGold-500/60 flex items-center justify-center overflow-hidden shadow-md shrink-0">
+            <img src="logo3.png" alt="Logo IPGKBA" class="w-full h-full object-contain">
+          </div>
+          <h1 class="text-xs sm:text-base font-extrabold text-white tracking-wide uppercase truncate">
+            FAQ Praktikum <span class="text-ipgGold-400">IPGKBA</span>
+          </h1>
+        </div>
+      </div>
+
+      <button onclick="scrollToSubmitForm()" class="px-3 py-1.5 rounded-xl bg-ipgGold-500 hover:bg-ipgGold-600 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow transition-all flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Tanya Soalan</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- HERO + KEYWORD SEARCH -->
+    <section class="bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-5">
+      <div class="space-y-2">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-ipgGold-400 bg-ipgGold-500/10 px-3 py-1 rounded-full border border-ipgGold-500/20">
+          Pusat Bantuan Pelajar
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Soalan Lazim (FAQ) Praktikum</h2>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative max-w-2xl mx-auto">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+        <input
+          type="text"
+          id="faqSearchInput"
+          oninput="renderFaqs()"
+          placeholder="Sistem Carian"
+          class="w-full bg-slate-950/90 border border-slate-700 rounded-2xl pl-11 pr-10 py-3 text-sm text-white focus:outline-none focus:border-ipgGold-500 transition-all shadow-inner"
+        >
+        <button id="clearSearchBtn" onclick="clearFaqSearch()" class="hidden absolute right-3.5 top-3 text-slate-400 hover:text-white text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+        <button onclick="setCategoryFilter('ALL')" id="filterPill-ALL" class="px-4 py-2 rounded-xl bg-ipgBlue-600 text-white text-xs font-bold shadow transition-all">
+          Semua Fasa
+        </button>
+        <button onclick="setCategoryFilter('Sebelum')" id="filterPill-Sebelum" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+          <i class="fa-solid fa-hourglass-start mr-1 text-ipgBlue-400"></i> Sebelum
+        </button>
+        <button onclick="setCategoryFilter('Semasa')" id="filterPill-Semasa" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+          <i class="fa-solid fa-chalkboard-user mr-1 text-ipgGold-400"></i> Semasa
+        </button>
+        <button onclick="setCategoryFilter('Selepas')" id="filterPill-Selepas" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+          <i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i> Selepas
+        </button>
+      </div>
+    </section>
+
+    <!-- TOAST -->
+    <div id="toastNotification" class="hidden p-4 rounded-2xl border flex items-center justify-between shadow-xl">
+      <div class="flex items-center gap-3">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-lg"></i>
+        <span id="toastMessage" class="text-sm font-medium"></span>
+      </div>
+      <button onclick="hideToast()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- FAQ SECTIONS CONTAINER (SEBELUM, SEMASA, SELEPAS) -->
+    <div id="faqSectionsContainer" class="space-y-8">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- STUDENT QUESTION SUBMISSION FORM -->
+    <section id="submitQuestionSection" class="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-comment-dots text-ipgGold-400"></i>
+            Tidak Menjumpai Jawapan?
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Hantar soalan anda di bawah. Pensyarah / Unit Praktikum akan menyemak dan menerbitkan jawapan jika berkaitan.</p>
+        </div>
+      </div>
+
+      <form id="submitQuestionForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Fasa Berkaitan <span class="text-rose-400">*</span></label>
+            <select id="qCategory" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-ipgGold-500">
+              <option value="Sebelum">Sebelum Praktikum</option>
+              <option value="Semasa">Semasa Praktikum</option>
+              <option value="Selepas">Selepas Praktikum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nama </label>
+            <input type="text" id="qStudentName" placeholder="Cth: Muhammad Nurhafizi" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-ipgGold-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Soalan Anda <span class="text-rose-400">*</span></label>
+          <textarea id="qText" required rows="3" placeholder="Tulis soalan anda dengan jelas di sini..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-ipgGold-500"></textarea>
+        </div>
+
+        <!-- IMAGE UPLOAD FOR STUDENTS -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Lampirkan Gambar / Tangkapan Skrin (Pilihan)</label>
+          <input type="file" id="qImageInput" accept="image/*" onchange="previewStudentImage(this)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-ipgBlue-600 file:text-white hover:file:bg-ipgBlue-500">
+          <div id="qImagePreviewWrap" class="hidden mt-3 relative inline-block">
+            <img id="qImagePreview" src="" alt="Pratonton" class="max-h-40 rounded-xl border border-slate-700 shadow">
+            <button type="button" onclick="clearStudentImage()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center shadow">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" id="submitQBtn" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-ipgGold-500 to-ipgGold-600 hover:from-ipgGold-400 hover:to-ipgGold-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Hantar Soalan kepada Pensyarah</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-4 text-center text-xs text-slate-400">
+    <p>© Institut Pendidikan Guru Malaysia Kampus Bahasa Antarabangsa.</p>
+  </footer>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div id="imageLightboxModal" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out">
+    <button type="button" onclick="closeImageLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-900/90 border border-slate-700 text-white hover:text-ipgGold-400 flex items-center justify-center text-lg">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="lightboxImage" src="" alt="Lampiran Penuh" onclick="event.stopPropagation()" class="max-w-full max-h-[90vh] rounded-2xl border border-slate-700 shadow-2xl object-contain cursor-default">
+  </div>
+
+  <!-- FIREBASE & FAQ LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, onSnapshot, addDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ipg-praktikum-app';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : {
+          apiKey: "AIzaSyDou0u7QzYs1FMJHp1p8hJQQjtEZf8HCDo",
+          authDomain: "ipgkba-praktikum.firebaseapp.com",
+          projectId: "ipgkba-praktikum",
+          storageBucket: "ipgkba-praktikum.firebasestorage.app",
+          messagingSenderId: "430485170676",
+          appId: "1:430485170676:web:c75ba94554c7c1e0aab1a1"
+        };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Helper: Compress image file to lightweight base64 JPEG for Firestore
+    function compressImageFile(file, maxWidth = 1000, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          return reject(new Error('Sila pilih fail gambar sahaja (JPG, PNG, WebP).'));
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Gagal memproses gambar.'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca fail.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Lightbox modal handlers
+    window.openImageLightbox = function(src) {
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('lightboxImage');
+      img.src = src;
+      modal.classList.remove('hidden');
+    };
+
+    window.closeImageLightbox = function() {
+      document.getElementById('imageLightboxModal').classList.add('hidden');
+      document.getElementById('lightboxImage').src = '';
+    };
+
+    // Student image preview & state
+    let pendingStudentImageData = null;
+
+    window.previewStudentImage = async function(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        pendingStudentImageData = await compressImageFile(file);
+        document.getElementById('qImagePreview').src = pendingStudentImageData;
+        document.getElementById('qImagePreviewWrap').classList.remove('hidden');
+      } catch (err) {
+        showToast(err.message, 'error');
+        clearStudentImage();
+      }
+    };
+
+    window.clearStudentImage = function() {
+      pendingStudentImageData = null;
+      document.getElementById('qImageInput').value = '';
+      document.getElementById('qImagePreview').src = '';
+      document.getElementById('qImagePreviewWrap').classList.add('hidden');
+    };
+
+    // Default starter FAQs seeded if Firestore is empty
+    const DEFAULT_FAQS = [
+      {
+        id: 'faq-sebelum-1',
+        category: 'Sebelum',
+        question: 'Bagaimanakah cara menukar pilihan sekolah selepas membuat pendaftaran?',
+        answer: 'Sila buka halaman Sistem Praktikum > klik tab "Semak / Batal", masukkan No. IC Ketua Kumpulan, dan batalkan penempatan sedia ada. Selepas dibatalkan, slot sekolah akan dibuka semula dan anda boleh memilih sekolah baharu.',
+        order: 1
+      },
+      {
+        id: 'faq-sebelum-2',
+        category: 'Sebelum',
+        question: 'Berapakah bilangan ahli kumpulan yang dibenarkan untuk mendaftar?',
+        answer: 'Setiap kumpulan mestilah mempunyai sekurang-kurangnya 2 orang (1 Ketua + 1 Ahli) dan maksimum 4 orang (1 Ketua + 3 Ahli). Sekolah yang dipaparkan akan ditapis secara automatik mengikut kapasiti sekolah.',
+        order: 2
+      },
+      {
+        id: 'faq-semasa-1',
+        category: 'Semasa',
+        question: 'Apakah yang perlu dilakukan jika saya tidak dapat hadir ke sekolah kerana kecemasan atau sakit?',
+        answer: 'Anda hendaklah memaklumkan kepada pihak sekolah (Guru Besar / GPK), Guru Pembimbing, Pensyarah Penyelia, dan Unit Praktikum dengan segera serta mengemukakan Sijil Cuti Sakit (MC) atau bukti sokongan rasmi.',
+        order: 3
+      },
+      {
+        id: 'faq-selepas-1',
+        category: 'Selepas',
+        question: 'Bilakah tarikh akhir penghantaran Portfolio Praktikum selepas tamat tempoh praktikum?',
+        answer: 'Semua dokumen dan portfolio praktikum perlu dilengkapkan serta dihantar mengikut takwim rasmi yang dikeluarkan oleh Unit Praktikum IPGKBA.',
+        order: 4
+      }
+    ];
+
+    const SECTION_META = {
+      'Sebelum': {
+        title: 'Sebelum Praktikum',
+        subtitle: 'Pendaftaran kumpulan, pemilihan sekolah, dokumen & persediaan awal.',
+        icon: 'fa-hourglass-start',
+        badgeClass: 'bg-ipgBlue-500/15 text-ipgBlue-400 border-ipgBlue-500/30',
+        borderClass: 'border-ipgBlue-500/40'
+      },
+      'Semasa': {
+        title: 'Semasa Praktikum',
+        subtitle: 'Kehadiran, RPH, penyeliaan, disiplin & urusan di sekolah.',
+        icon: 'fa-chalkboard-user',
+        badgeClass: 'bg-ipgGold-500/15 text-ipgGold-400 border-ipgGold-500/30',
+        borderClass: 'border-ipgGold-500/40'
+      },
+      'Selepas': {
+        title: 'Selepas Praktikum',
+        subtitle: 'Penghantaran portfolio, refleksi, penilaian & dokumen akhir.',
+        icon: 'fa-circle-check',
+        badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+        borderClass: 'border-emerald-500/40'
+      }
+    };
+
+    let faqState = {
+      items: [],
+      categoryFilter: 'ALL',
+      openId: null
+    };
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        listenToFaqs();
+      } catch (err) {
+        console.error('Firebase FAQ Init Error:', err);
+        faqState.items = DEFAULT_FAQS;
+        renderFaqs();
+      }
+    });
+
+    function listenToFaqs() {
+      const faqsRef = collection(db, 'artifacts', appId, 'public', 'data', 'faqs');
+      onSnapshot(faqsRef, (snapshot) => {
+        if (snapshot.empty) {
+          DEFAULT_FAQS.forEach(async (item) => {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'faqs', item.id), {
+              category: item.category,
+              question: item.question,
+              answer: item.answer,
+              order: item.order,
+              createdAt: Date.now()
+            });
+          });
+          faqState.items = DEFAULT_FAQS;
+        } else {
+          faqState.items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+        renderFaqs();
+      }, (err) => {
+        console.error('FAQ Snapshot Error:', err);
+      });
+    }
+
+    window.setCategoryFilter = function(cat) {
+      faqState.categoryFilter = cat;
+      ['ALL', 'Sebelum', 'Semasa', 'Selepas'].forEach(key => {
+        const pill = document.getElementById(`filterPill-${key}`);
+        if (!pill) return;
+        if (key === cat) {
+          pill.className = 'px-4 py-2 rounded-xl bg-ipgBlue-600 text-white text-xs font-bold shadow transition-all';
+        } else {
+          pill.className = 'px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all';
+        }
+      });
+      renderFaqs();
+    };
+
+    window.clearFaqSearch = function() {
+      document.getElementById('faqSearchInput').value = '';
+      renderFaqs();
+    };
+
+    window.toggleFaqItem = function(id) {
+      faqState.openId = (faqState.openId === id) ? null : id;
+      renderFaqs();
+    };
+
+    window.scrollToSubmitForm = function() {
+      document.getElementById('submitQuestionSection').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.renderFaqs = function() {
+      const container = document.getElementById('faqSectionsContainer');
+      const searchInput = document.getElementById('faqSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const query = (searchInput.value || '').trim().toLowerCase();
+
+      clearBtn.classList.toggle('hidden', !query);
+
+      const categoriesToShow = faqState.categoryFilter === 'ALL'
+        ? ['Sebelum', 'Semasa', 'Selepas']
+        : [faqState.categoryFilter];
+
+      let totalMatches = 0;
+      let html = '';
+
+      categoriesToShow.forEach(cat => {
+        const meta = SECTION_META[cat];
+        const items = faqState.items
+          .filter(item => item.category === cat)
+          .filter(item => {
+            if (!query) return true;
+            return (item.question || '').toLowerCase().includes(query) ||
+                   (item.answer || '').toLowerCase().includes(query);
+          })
+          .sort((a, b) => (a.order || 999) - (b.order || 999) || (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (query && items.length === 0) return;
+        totalMatches += items.length;
+
+        html += `
+          <section class="bg-slate-900/85 backdrop-blur-md border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-base ${meta.badgeClass}">
+                  <i class="fa-solid ${meta.icon}"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg sm:text-xl font-black text-white">${meta.title}</h3>
+                  <p class="text-xs text-slate-400">${meta.subtitle}</p>
+                </div>
+              </div>
+              <span class="self-start sm:self-auto text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-300">
+                ${items.length} Soalan
+              </span>
+            </div>
+
+            ${items.length === 0 ? `
+              <div class="py-6 text-center text-xs text-slate-400 bg-slate-950/50 rounded-2xl border border-slate-800/80">
+                Belum ada soalan FAQ bagi fasa ini.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${items.map(item => {
+                  const isOpen = faqState.openId === item.id;
+                  return `
+                    <div class="rounded-2xl border transition-all ${isOpen ? meta.borderClass + ' bg-slate-950' : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'}">
+                      <button
+                        type="button"
+                        onclick="toggleFaqItem('${item.id}')"
+                        class="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-4 text-left"
+                      >
+                        <span class="text-sm font-bold ${isOpen ? 'text-white' : 'text-slate-200'}">
+                          ${escapeHtml(item.question)}
+                        </span>
+                        <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-xs text-ipgGold-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}">
+                          <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                      </button>
+                      <div class="${isOpen ? 'block' : 'hidden'} px-4 sm:px-5 pb-4 pt-1 border-t border-slate-800/80">
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.answer)}</p>
+                        ${item.imageData ? `
+                          <div class="mt-3">
+                            <img
+                              src="${item.imageData}"
+                              alt="Lampiran FAQ"
+                              onclick="openImageLightbox('${item.imageData}')"
+                              class="max-h-64 rounded-xl border border-slate-700 shadow-lg cursor-zoom-in hover:border-ipgGold-400 transition-colors"
+                            >
+                            <span class="block text-[10px] text-slate-400 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Klik gambar untuk besarkan</span>
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </section>
+        `;
+      });
+
+      if (query && totalMatches === 0) {
+        html = `
+          <div class="bg-slate-900/85 border border-slate-800 rounded-3xl p-10 text-center space-y-3 shadow-xl">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-slate-500"></i>
+            <h3 class="text-base font-bold text-white">Tiada soalan ditemui untuk "${escapeHtml(query)}"</h3>
+            <p class="text-xs text-slate-400">Cuba kata kunci lain atau hantar soalan anda terus kepada pensyarah di bawah.</p>
+            <button onclick="scrollToSubmitForm()" class="px-5 py-2.5 rounded-xl bg-ipgGold-500 hover:bg-ipgGold-600 text-slate-950 font-extrabold text-xs">
+              Hantar Soalan Anda
+            </button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    };
+
+    // Student question submission -> saved to faq_submissions for lecturer review
+    document.getElementById('submitQuestionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitQBtn');
+      const category = document.getElementById('qCategory').value;
+      const studentName = document.getElementById('qStudentName').value.trim() || 'Pelajar (Anonim)';
+      const question = document.getElementById('qText').value.trim();
+
+      if (!question) return;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menghantar...';
+
+      try {
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'faq_submissions'), {
+          category,
+          studentName,
+          question,
+          imageData: pendingStudentImageData || null,
+          status: 'pending',
+          createdAt: Date.now()
+        });
+
+        document.getElementById('submitQuestionForm').reset();
+        clearStudentImage();
+        showToast('Terima kasih! Soalan anda telah dihantar untuk semakan pensyarah.', 'success');
+      } catch (err) {
+        console.error('Submit Question Error:', err);
+        showToast('Gagal menghantar soalan. Sila cuba lagi.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Hantar Soalan kepada Pensyarah</span>';
+      }
+    });
+
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+
+      msg.innerText = message;
+      toast.classList.remove('hidden');
+
+      if (type === 'error') {
+        toast.className = 'p-4 rounded-2xl border bg-rose-950/90 border-rose-800 text-rose-200 flex items-center justify-between shadow-xl';
+        icon.className = 'fa-solid fa-triangle-exclamation text-rose-400 text-lg';
+      } else if (type === 'success') {
+        toast.className = 'p-4 rounded-2xl border bg-emerald-950/90 border-emerald-800 text-emerald-200 flex items-center justify-between shadow-xl';
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+      } else {
+        toast.className = 'p-4 rounded-2xl border bg-slate-900 border-slate-700 text-slate-200 flex items-center justify-between shadow-xl';
+        icon.className = 'fa-solid fa-circle-info text-ipgBlue-400 text-lg';
+      }
+      setTimeout(() => hideToast(), 5500);
+    }
+
+    window.hideToast = function() {
+      document.getElementById('toastNotification').classList.add('hidden');
+    };
+  </script>
+</body>
+</html>
